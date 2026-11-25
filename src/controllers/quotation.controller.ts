@@ -24,15 +24,15 @@ export const getAllQuotations = async (req: Request, res: Response, next: NextFu
     const { page, limit, status, customerId, startDate, endDate, search, sortBy, sortOrder } = req.query;
 
     const result = await quotationService.getAll(shopId, {
-      page: page ? Math.max(1, parseInt(page as string) || 1) : undefined,
-      limit: limit ? Math.min(100, Math.max(1, parseInt(limit as string) || 10)) : undefined,
+      page: page ? Math.max(1, parseInt(page as string) || 1) : 1,
+      limit: limit ? Math.min(2000, Math.max(1, parseInt(limit as string) || 1000)) : 1000,
       status: typeof status === 'string' ? status : undefined,
       customerId: typeof customerId === 'string' ? customerId : undefined,
       startDate: typeof startDate === 'string' ? startDate : undefined,
       endDate: typeof endDate === 'string' ? endDate : undefined,
       search: typeof search === 'string' ? search : undefined,
-      sortBy: typeof sortBy === 'string' ? sortBy : undefined,
-      sortOrder: (sortOrder as 'asc' | 'desc') || undefined,
+      sortBy: typeof sortBy === 'string' ? sortBy : 'createdAt',
+      sortOrder: (sortOrder as 'asc' | 'desc') || 'desc',
     });
 
     res.json({

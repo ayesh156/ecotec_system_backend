@@ -72,7 +72,7 @@ const pdfSemaphore = new PdfSemaphore(1);
 async function getChromiumExecutable(): Promise<string> {
   // 1. Explicit env var override (Docker / custom Render setup)
   if (process.env.PUPPETEER_EXECUTABLE_PATH) {
-    console.log(`🔧 Using PUPPETEER_EXECUTABLE_PATH: ${process.env.PUPPETEER_EXECUTABLE_PATH}`);
+    // console.log(`🔧 Using PUPPETEER_EXECUTABLE_PATH: ${process.env.PUPPETEER_EXECUTABLE_PATH}`);
     return process.env.PUPPETEER_EXECUTABLE_PATH;
   }
 
@@ -84,7 +84,7 @@ async function getChromiumExecutable(): Promise<string> {
       chromium.default.setHeadlessMode = true;
       chromium.default.setGraphicsMode = false;
       const execPath = await chromium.default.executablePath();
-      console.log(`🔧 Using @sparticuz/chromium: ${execPath}`);
+      // console.log(`🔧 Using @sparticuz/chromium: ${execPath}`);
       return execPath;
     } catch (e) {
       console.warn('⚠️  @sparticuz/chromium not available, trying system Chrome...');
@@ -112,7 +112,7 @@ async function getChromiumExecutable(): Promise<string> {
     const fs = await import('fs');
     for (const candidate of candidates) {
       if (fs.existsSync(candidate)) {
-        console.log(`🔧 Found system Chrome at: ${candidate}`);
+        // console.log(`🔧 Found system Chrome at: ${candidate}`);
         return candidate;
       }
     }
@@ -125,7 +125,7 @@ async function getChromiumExecutable(): Promise<string> {
     const fullPuppeteer = await import('puppeteer');
     const execPath = (fullPuppeteer as any).executablePath?.();
     if (execPath) {
-      console.log(`🔧 Using puppeteer's bundled Chrome: ${execPath}`);
+      // console.log(`🔧 Using puppeteer's bundled Chrome: ${execPath}`);
       return execPath;
     }
   } catch {
@@ -308,11 +308,11 @@ const formatWarrantyCode = (warranty?: string): string => {
   return warranty.length > 5 ? `[${warranty.substring(0, 5)}]` : `[${warranty}]`;
 };
 
-// Default building icon SVG for shops without logo
+// Default building icon SVG for shops without logo (Monochrome B&W)
 const getDefaultLogoSVG = (): string => {
   return `
-    <div style="width: 70px; height: 70px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%); border-radius: 12px;">
-      <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <div style="width: 70px; height: 70px; display: flex; align-items: center; justify-content: center; background: #ffffff; border: 1px solid #111827; border-radius: 6px;">
+      <svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
         <path d="M9 22v-4h6v4"></path>
         <path d="M8 6h.01"></path>
@@ -937,7 +937,7 @@ const generateInvoiceHTML = (data: InvoicePDFData): string => {
  */
 export const generateInvoicePDF = async (data: InvoicePDFData): Promise<Buffer> => {
   if (pdfSemaphore.pending > 0) {
-    console.log(`⏳ PDF queue: ${pdfSemaphore.pending} requests waiting...`);
+    // console.log(`⏳ PDF queue: ${pdfSemaphore.pending} requests waiting...`);
   }
 
   // Acquire semaphore — blocks if another PDF is being generated
@@ -947,7 +947,7 @@ export const generateInvoicePDF = async (data: InvoicePDFData): Promise<Buffer> 
   
   try {
     const executablePath = await getChromiumExecutable();
-    console.log('📄 Launching Chromium for Invoice PDF...');
+    // console.log('📄 Launching Chromium for Invoice PDF...');
     
     browser = await puppeteer.launch({
       headless: true,
@@ -996,7 +996,7 @@ export const generateInvoicePDF = async (data: InvoicePDFData): Promise<Buffer> 
     });
     
     const result = Buffer.from(pdfBuffer);
-    console.log(`✅ Invoice PDF generated (${result.length} bytes)`);
+    // console.log(`✅ Invoice PDF generated (${result.length} bytes)`);
     return result;
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
@@ -1856,7 +1856,7 @@ const generateGRNHTML = (data: GRNPDFData): string => {
  */
 export const generateGRNPDF = async (data: GRNPDFData): Promise<Buffer> => {
   if (pdfSemaphore.pending > 0) {
-    console.log(`⏳ PDF queue: ${pdfSemaphore.pending} requests waiting...`);
+    // console.log(`⏳ PDF queue: ${pdfSemaphore.pending} requests waiting...`);
   }
 
   // Acquire semaphore — blocks if another PDF is being generated
@@ -1866,7 +1866,7 @@ export const generateGRNPDF = async (data: GRNPDFData): Promise<Buffer> => {
   
   try {
     const executablePath = await getChromiumExecutable();
-    console.log('📄 Launching Chromium for GRN PDF...');
+    // console.log('📄 Launching Chromium for GRN PDF...');
     
     browser = await puppeteer.launch({
       headless: true,
@@ -1913,7 +1913,7 @@ export const generateGRNPDF = async (data: GRNPDFData): Promise<Buffer> => {
     });
     
     const result = Buffer.from(pdfBuffer);
-    console.log(`✅ GRN PDF generated (${result.length} bytes)`);
+    // console.log(`✅ GRN PDF generated (${result.length} bytes)`);
     return result;
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);

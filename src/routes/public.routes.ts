@@ -14,7 +14,7 @@ const router = Router();
 // ==========================================
 router.get('/products', async (req: Request, res: Response, next: NextFunction) => {
   try {
-    const { shopId: shopIdParam, shopSlug, search, categoryId, brandId, page = '1', limit = '50', sortBy = 'name', sortOrder = 'asc' } = req.query;
+    const { shopId: shopIdParam, shopSlug, search, categoryId, brandId, page = '1', limit = '1000', sortBy = 'createdAt', sortOrder = 'desc' } = req.query;
 
     // Resolve the target shop: prefer explicit shopId/shopSlug query params,
     // otherwise fall back to the default shop record so the storefront is never empty.
@@ -50,13 +50,13 @@ router.get('/products', async (req: Request, res: Response, next: NextFunction) 
       where.brandId = brandId;
     }
 
-    const pageNum = Math.max(1, parseInt(page as string) || 1);
-    const limitNum = Math.min(100, Math.max(1, parseInt(limit as string) || 50));
+    const pageNum = page ? Math.max(1, parseInt(page as string) || 1) : 1;
+    const limitNum = limit ? Math.min(2000, Math.max(1, parseInt(limit as string) || 1000)) : 1000;
     const skip = (pageNum - 1) * limitNum;
 
     const validSortFields = ['name', 'price', 'stock', 'createdAt'];
     const orderBy: any = {};
-    orderBy[validSortFields.includes(sortBy as string) ? (sortBy as string) : 'name'] = (sortOrder as 'asc' | 'desc') || 'asc';
+    orderBy[validSortFields.includes(sortBy as string) ? (sortBy as string) : 'createdAt'] = (sortOrder as 'asc' | 'desc') || 'desc';
 
     const [products, total] = await Promise.all([
       prisma.product.findMany({

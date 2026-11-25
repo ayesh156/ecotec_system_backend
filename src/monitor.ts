@@ -2,7 +2,7 @@ import 'dotenv/config';
 import { prisma } from './lib/prisma';
 
 async function monitorDatabase() {
-  console.log('🔄 Connecting to Database Monitor for Ecotec System...');
+  console.log('🔄 Connecting to Database Monitor for Ecotec Computer Solutions...');
 
   // VPS/Local simulation එක සඳහා global max_connections සීමා කිරීම (අවශ්‍ය නම් පමණි)
   try {
@@ -26,7 +26,7 @@ async function monitorDatabase() {
       `;
 
       console.clear();
-      console.log('=== 📊 Ecotec System - MariaDB Live Pool Monitor ===');
+      console.log('=== 📊 Ecotec Computer Solutions - MariaDB Live Pool Monitor ===');
       console.log(`⏰ Timestamp: ${new Date().toLocaleTimeString('en-US', { timeZone: 'Asia/Colombo' })}`);
       console.log('⚙️ Target Pool Limit per Instance: 5 connections');
       console.log('----------------------------------------------------');

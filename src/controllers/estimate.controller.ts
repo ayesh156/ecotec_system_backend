@@ -17,16 +17,17 @@ export const getNextEstimateNumber = async (req: Request, res: Response, next: N
 export const getAllEstimates = async (req: Request, res: Response, next: NextFunction) => {
   try {
     const shopId = getShopId();
+    const { page, limit, status, customerId, startDate, endDate, search, sortBy, sortOrder } = req.query;
     const result = await estimateService.getAll(shopId, {
-      page: req.query.page ? Math.max(1, parseInt(req.query.page as string) || 1) : undefined,
-      limit: req.query.limit ? Math.min(100, Math.max(1, parseInt(req.query.limit as string) || 10)) : undefined,
-      status: typeof req.query.status === 'string' ? req.query.status : undefined,
-      customerId: typeof req.query.customerId === 'string' ? req.query.customerId : undefined,
-      startDate: typeof req.query.startDate === 'string' ? req.query.startDate : undefined,
-      endDate: typeof req.query.endDate === 'string' ? req.query.endDate : undefined,
-      search: typeof req.query.search === 'string' ? req.query.search : undefined,
-      sortBy: typeof req.query.sortBy === 'string' ? req.query.sortBy : undefined,
-      sortOrder: (req.query.sortOrder as 'asc' | 'desc') || undefined,
+      page: page ? Math.max(1, parseInt(page as string) || 1) : 1,
+      limit: limit ? Math.min(2000, Math.max(1, parseInt(limit as string) || 1000)) : 1000,
+      status: typeof status === 'string' ? status : undefined,
+      customerId: typeof customerId === 'string' ? customerId : undefined,
+      startDate: typeof startDate === 'string' ? startDate : undefined,
+      endDate: typeof endDate === 'string' ? endDate : undefined,
+      search: typeof search === 'string' ? search : undefined,
+      sortBy: typeof sortBy === 'string' ? sortBy : 'createdAt',
+      sortOrder: (sortOrder as 'asc' | 'desc') || 'desc',
     });
     res.json({ success: true, data: toJSON(result.data), pagination: result.pagination });
   } catch (error) { next(error); }

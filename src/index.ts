@@ -336,7 +336,11 @@ const startServer = async () => {
   }
 };
 
-startServer();
+if (!process.env.LSNODE && !process.env.PASSENGER_APP_ENV && require.main === module) {
+  startServer();
+} else {
+  void connectDB();
+}
 
 export default app;
 module.exports = app;

@@ -211,7 +211,6 @@ export const corsConfig = {
       origins.push(/\.onrender\.com$/);
       origins.push(/\.ecosystemlk\.tech$/);
       origins.push(/\.ecosystemlk\.app$/);
-      origins.push(/\.ecotec\.lk$/);
     }
 
     return origins;

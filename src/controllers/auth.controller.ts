@@ -1,11 +1,11 @@
-import { Request, Response, NextFunction } from "express";
-import bcrypt from "bcryptjs";
-import jwt from "jsonwebtoken";
-import { prisma } from "../lib/prisma";
-import { AppError } from "../middleware/errorHandler";
-import { AuthRequest } from "../middleware/auth";
-import { jwtConfig, passwordConfig } from "../config/security";
-import { getShopId } from "../lib/shopId";
+import { Request, Response, NextFunction } from 'express';
+import bcrypt from 'bcryptjs';
+import jwt from 'jsonwebtoken';
+import { prisma } from '../lib/prisma';
+import { AppError } from '../middleware/errorHandler';
+import { AuthRequest } from '../middleware/auth';
+import { jwtConfig, passwordConfig } from '../config/security';
+import { getShopId } from '../lib/shopId';
 
 // ===================================
 // JWT Configuration - Using Secure Config Module
@@ -19,13 +19,6 @@ const REFRESH_TOKEN_EXPIRES_IN = jwtConfig.refreshTokenExpiry;
 const REFRESH_TOKEN_COOKIE_NAME = jwtConfig.cookieName;
 const getRefreshTokenCookieOptions = jwtConfig.getCookieOptions;
 
-// [FIX] Safe helper for Express v5 to strip maxAge and avoid deprecation warnings & type errors
-const getClearCookieOptions = () => {
-  const options = { ...getRefreshTokenCookieOptions() };
-  delete (options as { maxAge?: number }).maxAge;
-  return options;
-};
-
 // ===================================
 // Token Generation Helpers
 // ===================================
@@ -38,54 +31,39 @@ interface TokenPayload {
 }
 
 const generateAccessToken = (payload: TokenPayload): string => {
-  return jwt.sign(payload, getJwtSecret(), {
-    expiresIn: ACCESS_TOKEN_EXPIRES_IN,
-  });
+  return jwt.sign(payload, getJwtSecret(), { expiresIn: ACCESS_TOKEN_EXPIRES_IN });
 };
 
 const generateRefreshToken = (payload: { id: string }): string => {
-  return jwt.sign(payload, getRefreshSecret(), {
-    expiresIn: REFRESH_TOKEN_EXPIRES_IN,
-  });
+  return jwt.sign(payload, getRefreshSecret(), { expiresIn: REFRESH_TOKEN_EXPIRES_IN });
 };
 
-// [FIX] Concurrency-Safe Refresh Token Store using Upsert to prevent Unique constraint collision & table locks
-const storeRefreshToken = async (
-  userId: string,
-  token: string,
-): Promise<void> => {
+// [FIX] Concurrency-Safe Refresh Token Store using Upsert to eliminate unique key collisions & deadlocks
+const storeRefreshToken = async (userId: string, token: string): Promise<void> => {
   const decoded = jwt.decode(token) as { exp?: number };
-  const expiresAt = decoded?.exp
-    ? new Date(decoded.exp * 1000)
-    : new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
-
-  // Use upsert to handle concurrent refresh bursts safely without throwing unique key errors
-  await prisma.refreshToken
-    .upsert({
-      where: { token },
-      update: { expiresAt },
-      create: { token, userId, expiresAt },
-    })
-    .catch((err) => {
-      console.warn("⚠️ Non-fatal refresh token upsert collision:", err.message);
-    });
-
-  // Clean up expired tokens asynchronously without blocking the request loop
-  void prisma.refreshToken
-    .deleteMany({
-      where: { userId, expiresAt: { lt: new Date() } },
-    })
-    .catch(() => {});
+  const expiresAt = decoded?.exp ? new Date(decoded.exp * 1000) : new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
+  
+  // Use atomic upsert instead of separate deleteMany + create to prevent race conditions during concurrent refreshes
+  await prisma.refreshToken.upsert({
+    where: { token },
+    update: { expiresAt },
+    create: { token, userId, expiresAt },
+  }).catch((err) => {
+    console.warn('⚠️ Safe refresh token collision bypass:', err.message);
+  });
+  
+  // Asynchronously purge expired user tokens in the background without blocking the request flow
+  void prisma.refreshToken.deleteMany({
+    where: { userId, expiresAt: { lt: new Date() } },
+  }).catch(() => {});
 };
 
-// [FIX] Safe validate that handles already expired/revoked tokens gracefully
+// [FIX] Fault-tolerant token validation handling race revocations without throwing unhandled rejections
 const validateRefreshToken = async (token: string): Promise<string | null> => {
-  const stored = await prisma.refreshToken
-    .findUnique({
-      where: { token },
-    })
-    .catch(() => null);
-
+  const stored = await prisma.refreshToken.findUnique({
+    where: { token },
+  }).catch(() => null);
+  
   if (!stored || stored.expiresAt < new Date()) {
     if (stored) {
       void prisma.refreshToken.delete({ where: { token } }).catch(() => {});
@@ -95,7 +73,7 @@ const validateRefreshToken = async (token: string): Promise<string | null> => {
   return stored.userId;
 };
 
-// [FIX] Delete by token safely ignoring P2025 record not found errors
+// [FIX] Atomic revocation using deleteMany to prevent record-not-found exceptions on rapid concurrent logouts/refreshes
 const revokeRefreshToken = async (token: string): Promise<void> => {
   await prisma.refreshToken.deleteMany({ where: { token } }).catch(() => {});
 };
@@ -116,17 +94,17 @@ const revokeAllUserRefreshTokens = async (userId: string): Promise<void> => {
 export const register = async (
   req: Request,
   res: Response,
-  next: NextFunction,
+  next: NextFunction
 ): Promise<void> => {
   try {
     const { email, password, name } = req.body;
 
     if (!email || !password || !name) {
-      throw new AppError("Please provide email, password, and name", 400);
+      throw new AppError('Please provide email, password, and name', 400);
     }
 
     if (password.length < 8) {
-      throw new AppError("Password must be at least 8 characters long", 400);
+      throw new AppError('Password must be at least 8 characters long', 400);
     }
 
     const existingUser = await prisma.user.findUnique({
@@ -134,7 +112,7 @@ export const register = async (
     });
 
     if (existingUser) {
-      throw new AppError("User with this email already exists", 409);
+      throw new AppError('User with this email already exists', 409);
     }
 
     // Get default shop ID - creates users tied to the default shop
@@ -149,7 +127,7 @@ export const register = async (
         password: hashedPassword,
         name,
         shopId,
-        role: "STAFF",
+        role: 'STAFF',
       },
       select: {
         id: true,
@@ -175,15 +153,11 @@ export const register = async (
 
     await storeRefreshToken(user.id, refreshToken);
 
-    res.cookie(
-      REFRESH_TOKEN_COOKIE_NAME,
-      refreshToken,
-      getRefreshTokenCookieOptions(),
-    );
+    res.cookie(REFRESH_TOKEN_COOKIE_NAME, refreshToken, getRefreshTokenCookieOptions());
 
     res.status(201).json({
       success: true,
-      message: "User registered successfully",
+      message: 'User registered successfully',
       data: {
         user: {
           id: user.id,
@@ -209,13 +183,13 @@ export const register = async (
 export const login = async (
   req: Request,
   res: Response,
-  next: NextFunction,
+  next: NextFunction
 ): Promise<void> => {
   try {
     const { email, password } = req.body;
 
     if (!email || !password) {
-      throw new AppError("Please provide email and password", 400);
+      throw new AppError('Please provide email and password', 400);
     }
 
     const user = await prisma.user.findUnique({
@@ -228,25 +202,16 @@ export const login = async (
     });
 
     if (!user) {
-      throw new AppError("Invalid email or password", 401);
+      throw new AppError('Invalid email or password', 401);
     }
 
     if (!user.isActive) {
-      throw new AppError(
-        "Your account has been deactivated. Please contact support.",
-        401,
-      );
+      throw new AppError('Your account has been deactivated. Please contact support.', 401);
     }
 
-    // [FIX] Safe password comparison with non-returning response to satisfy void return type
     const isPasswordValid = await bcrypt.compare(password, user.password);
     if (!isPasswordValid) {
-      res.status(401).json({
-        success: false,
-        status: "fail",
-        message: "Invalid email or password",
-      });
-      return;
+      throw new AppError('Invalid email or password', 401);
     }
 
     await prisma.user.update({
@@ -266,15 +231,11 @@ export const login = async (
 
     await storeRefreshToken(user.id, refreshToken);
 
-    res.cookie(
-      REFRESH_TOKEN_COOKIE_NAME,
-      refreshToken,
-      getRefreshTokenCookieOptions(),
-    );
+    res.cookie(REFRESH_TOKEN_COOKIE_NAME, refreshToken, getRefreshTokenCookieOptions());
 
     res.status(200).json({
       success: true,
-      message: "Login successful",
+      message: 'Login successful',
       data: {
         user: {
           id: user.id,
@@ -300,36 +261,32 @@ export const login = async (
 export const refresh = async (
   req: Request,
   res: Response,
-  next: NextFunction,
+  next: NextFunction
 ): Promise<void> => {
   try {
     let refreshToken = req.cookies[REFRESH_TOKEN_COOKIE_NAME];
-
+    
     if (!refreshToken && req.body?.refreshToken) {
       refreshToken = req.body.refreshToken;
     }
 
     if (!refreshToken) {
-      throw new AppError("No refresh token provided", 401);
+      throw new AppError('No refresh token provided', 401);
     }
 
     let decoded: { id: string };
     try {
       decoded = jwt.verify(refreshToken, getRefreshSecret()) as { id: string };
     } catch (error) {
-      // [FIX] Clean cookie deletion using standard helper without type mismatch
-      res.clearCookie(REFRESH_TOKEN_COOKIE_NAME, getClearCookieOptions());
-      throw new AppError("Invalid or expired refresh token", 401);
+      res.clearCookie(REFRESH_TOKEN_COOKIE_NAME, getRefreshTokenCookieOptions());
+      throw new AppError('Invalid or expired refresh token', 401);
     }
 
-    // [FIX] Validate stored refresh token with graceful 401 fallback
+    // [FIX] Gracefully handle revoked token without throwing unhandled synchronous exceptions
     const storedUserId = await validateRefreshToken(refreshToken);
     if (!storedUserId || storedUserId !== decoded.id) {
-      // [FIX] Clean cookie deletion using standard helper without type mismatch
-      res.clearCookie(REFRESH_TOKEN_COOKIE_NAME, getClearCookieOptions());
-      return next(
-        new AppError("Refresh token has been revoked or expired", 401),
-      );
+      res.clearCookie(REFRESH_TOKEN_COOKIE_NAME, getRefreshTokenCookieOptions());
+      return next(new AppError('Refresh token has been revoked or expired', 401));
     }
 
     const user = await prisma.user.findUnique({
@@ -343,9 +300,8 @@ export const refresh = async (
 
     if (!user || !user.isActive) {
       await revokeRefreshToken(refreshToken);
-      // [FIX] Clean cookie deletion using standard helper without type mismatch
-      res.clearCookie(REFRESH_TOKEN_COOKIE_NAME, getClearCookieOptions());
-      throw new AppError("User not found or inactive", 401);
+      res.clearCookie(REFRESH_TOKEN_COOKIE_NAME, getRefreshTokenCookieOptions());
+      throw new AppError('User not found or inactive', 401);
     }
 
     await revokeRefreshToken(refreshToken);
@@ -362,15 +318,11 @@ export const refresh = async (
 
     await storeRefreshToken(user.id, newRefreshToken);
 
-    res.cookie(
-      REFRESH_TOKEN_COOKIE_NAME,
-      newRefreshToken,
-      getRefreshTokenCookieOptions(),
-    );
+    res.cookie(REFRESH_TOKEN_COOKIE_NAME, newRefreshToken, getRefreshTokenCookieOptions());
 
     res.status(200).json({
       success: true,
-      message: "Token refreshed successfully",
+      message: 'Token refreshed successfully',
       data: {
         user: {
           id: user.id,
@@ -396,22 +348,20 @@ export const refresh = async (
 export const logout = async (
   req: Request,
   res: Response,
-  next: NextFunction,
+  next: NextFunction
 ): Promise<void> => {
   try {
-    const refreshToken =
-      req.cookies[REFRESH_TOKEN_COOKIE_NAME] || req.body?.refreshToken;
+    const refreshToken = req.cookies[REFRESH_TOKEN_COOKIE_NAME] || req.body?.refreshToken;
 
     if (refreshToken) {
       await revokeRefreshToken(refreshToken);
     }
 
-    // [FIX] Clean cookie deletion using standard helper without type mismatch
-    res.clearCookie(REFRESH_TOKEN_COOKIE_NAME, getClearCookieOptions());
+    res.clearCookie(REFRESH_TOKEN_COOKIE_NAME, getRefreshTokenCookieOptions());
 
     res.status(200).json({
       success: true,
-      message: "Logged out successfully",
+      message: 'Logged out successfully',
     });
   } catch (error) {
     next(error);
@@ -426,21 +376,20 @@ export const logout = async (
 export const logoutAll = async (
   req: AuthRequest,
   res: Response,
-  next: NextFunction,
+  next: NextFunction
 ): Promise<void> => {
   try {
     if (!req.user) {
-      throw new AppError("Not authenticated", 401);
+      throw new AppError('Not authenticated', 401);
     }
 
     await revokeAllUserRefreshTokens(req.user.id);
 
-    // [FIX] Clean cookie deletion using standard helper without type mismatch
-    res.clearCookie(REFRESH_TOKEN_COOKIE_NAME, getClearCookieOptions());
+    res.clearCookie(REFRESH_TOKEN_COOKIE_NAME, getRefreshTokenCookieOptions());
 
     res.status(200).json({
       success: true,
-      message: "Logged out from all devices successfully",
+      message: 'Logged out from all devices successfully',
     });
   } catch (error) {
     next(error);
@@ -455,11 +404,11 @@ export const logoutAll = async (
 export const getMe = async (
   req: AuthRequest,
   res: Response,
-  next: NextFunction,
+  next: NextFunction
 ): Promise<void> => {
   try {
     if (!req.user) {
-      throw new AppError("Not authenticated", 401);
+      throw new AppError('Not authenticated', 401);
     }
 
     const user = await prisma.user.findUnique({
@@ -486,7 +435,7 @@ export const getMe = async (
     });
 
     if (!user) {
-      throw new AppError("User not found", 404);
+      throw new AppError('User not found', 404);
     }
 
     res.status(200).json({
@@ -506,11 +455,11 @@ export const getMe = async (
 export const updateMe = async (
   req: AuthRequest,
   res: Response,
-  next: NextFunction,
+  next: NextFunction
 ): Promise<void> => {
   try {
     if (!req.user) {
-      throw new AppError("Not authenticated", 401);
+      throw new AppError('Not authenticated', 401);
     }
 
     const { name, email } = req.body;
@@ -520,7 +469,7 @@ export const updateMe = async (
         where: { email: email.toLowerCase() },
       });
       if (existingUser) {
-        throw new AppError("Email is already in use", 409);
+        throw new AppError('Email is already in use', 409);
       }
     }
 
@@ -543,7 +492,7 @@ export const updateMe = async (
 
     res.status(200).json({
       success: true,
-      message: "Profile updated successfully",
+      message: 'Profile updated successfully',
       data: { user: updatedUser },
     });
   } catch (error) {
@@ -559,24 +508,21 @@ export const updateMe = async (
 export const changePassword = async (
   req: AuthRequest,
   res: Response,
-  next: NextFunction,
+  next: NextFunction
 ): Promise<void> => {
   try {
     if (!req.user) {
-      throw new AppError("Not authenticated", 401);
+      throw new AppError('Not authenticated', 401);
     }
 
     const { currentPassword, newPassword } = req.body;
 
     if (!currentPassword || !newPassword) {
-      throw new AppError("Please provide current and new password", 400);
+      throw new AppError('Please provide current and new password', 400);
     }
 
     if (newPassword.length < 8) {
-      throw new AppError(
-        "New password must be at least 8 characters long",
-        400,
-      );
+      throw new AppError('New password must be at least 8 characters long', 400);
     }
 
     const user = await prisma.user.findUnique({
@@ -584,15 +530,12 @@ export const changePassword = async (
     });
 
     if (!user) {
-      throw new AppError("User not found", 404);
+      throw new AppError('User not found', 404);
     }
 
-    const isPasswordValid = await bcrypt.compare(
-      currentPassword,
-      user.password,
-    );
+    const isPasswordValid = await bcrypt.compare(currentPassword, user.password);
     if (!isPasswordValid) {
-      throw new AppError("Current password is incorrect", 401);
+      throw new AppError('Current password is incorrect', 401);
     }
 
     const salt = await bcrypt.genSalt(12);
@@ -605,12 +548,11 @@ export const changePassword = async (
 
     await revokeAllUserRefreshTokens(req.user.id);
 
-    // [FIX] Clean cookie deletion using standard helper without type mismatch
-    res.clearCookie(REFRESH_TOKEN_COOKIE_NAME, getClearCookieOptions());
+    res.clearCookie(REFRESH_TOKEN_COOKIE_NAME, getRefreshTokenCookieOptions());
 
     res.status(200).json({
       success: true,
-      message: "Password changed successfully. Please login again.",
+      message: 'Password changed successfully. Please login again.',
     });
   } catch (error) {
     next(error);

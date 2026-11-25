@@ -40,16 +40,19 @@ const calculateTotals = (
   items: QuotationItemInput[],
   discountTotal: number | Prisma.Decimal = 0,
   taxTotal: number | Prisma.Decimal = 0
-): { subtotal: number; grandTotal: number; itemTotals: number[] } => {
+): { subtotal: number; discountTotal: number; grandTotal: number; itemTotals: number[] } => {
   const itemTotals = items.map(item => {
-    const lineTotal = item.quantity * item.unitPrice;
-    const discount = item.discount || 0;
-    return lineTotal * (1 - discount / 100);
+    const qty = Math.max(1, Number(item.quantity) || 1);
+    const price = Math.max(0, Number(item.unitPrice) || 0);
+    const lineTotal = qty * price;
+    const itemDiscount = Math.min(100, Math.max(0, Number(item.discount) || 0));
+    return lineTotal * (1 - itemDiscount / 100);
   });
   const subtotal = itemTotals.reduce((sum, t) => sum + t, 0);
-  const discount = Number(discountTotal) || 0;
-  const tax = Number(taxTotal) || 0;
-  return { subtotal, grandTotal: subtotal - discount + tax, itemTotals };
+  const clampedDiscount = Math.min(Math.max(0, Number(discountTotal) || 0), subtotal);
+  const tax = Math.max(0, Number(taxTotal) || 0);
+  const grandTotal = Math.max(0, subtotal - clampedDiscount + tax);
+  return { subtotal, discountTotal: clampedDiscount, grandTotal, itemTotals };
 };
 
 export class QuotationService {
@@ -147,7 +150,7 @@ export class QuotationService {
       productId: item.productId && productMap.has(item.productId) ? item.productId : null,
     }));
 
-    const { subtotal, grandTotal, itemTotals } = calculateTotals(validatedItems, Number(discountTotal) || 0, Number(taxTotal) || 0);
+    const { subtotal, discountTotal: clampedDiscount, grandTotal, itemTotals } = calculateTotals(validatedItems, Number(discountTotal) || 0, Number(taxTotal) || 0);
 
     // 🔒 STRICT: If the client supplied a valid 10-digit document number, USE IT EXACTLY.
     // Only generate a fallback number when the payload did not supply one.
@@ -169,8 +172,8 @@ export class QuotationService {
           customerId,
           status: status as QuotationStatus,
           subtotal: new Prisma.Decimal(subtotal.toFixed(2)),
-          discountTotal: new Prisma.Decimal((Number(discountTotal) || 0).toFixed(2)),
-          taxTotal: new Prisma.Decimal((Number(taxTotal) || 0).toFixed(2)),
+          discountTotal: new Prisma.Decimal(clampedDiscount.toFixed(2)),
+          taxTotal: new Prisma.Decimal((Math.max(0, Number(taxTotal) || 0)).toFixed(2)),
           grandTotal: new Prisma.Decimal(grandTotal.toFixed(2)),
           validityDate: validityDate ? new Date(validityDate) : undefined,
           notes,
@@ -226,8 +229,8 @@ export class QuotationService {
     }
 
     const quotationId = existingQuotation.id;
-    const newDiscountTotal = discountTotal !== undefined ? Number(discountTotal) : Number(existingQuotation.discountTotal);
-    const newTaxTotal = taxTotal !== undefined ? Number(taxTotal) : Number(existingQuotation.taxTotal);
+    let newDiscountTotal = Math.max(0, discountTotal !== undefined ? Number(discountTotal) : Number(existingQuotation.discountTotal));
+    const newTaxTotal = Math.max(0, taxTotal !== undefined ? Number(taxTotal) : Number(existingQuotation.taxTotal));
 
     let validatedItems: QuotationItemInput[] | null = null;
     let itemTotals: number[] = [];
@@ -249,10 +252,12 @@ export class QuotationService {
       }));
       const totals = calculateTotals(validatedItems, newDiscountTotal, newTaxTotal);
       subtotal = totals.subtotal;
+      newDiscountTotal = totals.discountTotal;
       grandTotal = totals.grandTotal;
       itemTotals = totals.itemTotals;
     } else {
-      grandTotal = subtotal - newDiscountTotal + newTaxTotal;
+      newDiscountTotal = Math.min(newDiscountTotal, subtotal);
+      grandTotal = Math.max(0, subtotal - newDiscountTotal + newTaxTotal);
     }
 
     const quotation = await prisma.$transaction(async (tx) => {

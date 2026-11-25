@@ -24,6 +24,9 @@ model Shop {
   phone         String?
   email         String?
   website       String?
+  instagram     String?
+  tiktok        String?
+  youtube       String?
   
   // Business info
   businessRegNo String?   // Business registration number
@@ -337,6 +340,9 @@ model Product {
   
   // Media
   image           String?   @db.Text  // Base64 or URL of product image
+  
+  // Visibility & Status
+  isActive        Boolean   @default(true)
   
   // GRN & Purchase tracking
   lastGRNId       String?   // Last GRN that updated this product

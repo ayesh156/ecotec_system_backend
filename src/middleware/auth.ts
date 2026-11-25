@@ -19,10 +19,9 @@ export type { AuthRequest };
  * - TOKEN_INVALID: Token is malformed or invalid
  * - USER_INACTIVE: User account is deactivated
  */
-// [FIX] Expose res object to allow instant response dispatch on token errors
 export const protect = async (
   req: AuthRequest,
-  res: Response,
+  _res: Response,
   next: NextFunction
 ) => {
   try {
@@ -39,33 +38,22 @@ export const protect = async (
       throw error;
     }
 
-    // [FIX] Concurrency-safe token verification with immediate non-hanging 401 dispatch
+    // Verify token
     let decoded: { id: string; email: string; role: string; shopId: string | null };
     try {
       decoded = jwt.verify(token, getJwtSecret()) as typeof decoded;
     } catch (jwtError) {
       if (jwtError instanceof TokenExpiredError) {
-        return res.status(401).json({
-          success: false,
-          status: 'fail',
-          code: 'TOKEN_EXPIRED',
-          message: 'Access token has expired',
-        });
+        const error = new AppError('Access token has expired', 401);
+        (error as AppError & { code: string }).code = 'TOKEN_EXPIRED';
+        throw error;
       }
       if (jwtError instanceof JsonWebTokenError) {
-        return res.status(401).json({
-          success: false,
-          status: 'fail',
-          code: 'TOKEN_INVALID',
-          message: 'Invalid access token',
-        });
+        const error = new AppError('Invalid access token', 401);
+        (error as AppError & { code: string }).code = 'TOKEN_INVALID';
+        throw error;
       }
-      return res.status(401).json({
-        success: false,
-        status: 'fail',
-        code: 'TOKEN_ERROR',
-        message: 'Token verification failed',
-      });
+      throw jwtError;
     }
 
     // [FIX] Fast-timeout DB lookup for user validation to protect event loop under load

@@ -5,13 +5,15 @@ import { getShopId } from '../lib/shopId';
 export const getAllBrands = async (req: Request, res: Response, next: NextFunction) => {
   try {
     const shopId = getShopId();
-    const { search, page, limit } = req.query;
+    const { search, page, limit, sortBy, sortOrder } = req.query;
 
     const result = await brandService.getAll(shopId, {
       search: typeof search === 'string' ? search : undefined,
-      page: page ? Math.max(1, parseInt(page as string) || 1) : undefined,
-      limit: limit ? Math.min(100, Math.max(1, parseInt(limit as string) || 50)) : undefined,
-    });
+      page: page ? Math.max(1, parseInt(page as string) || 1) : 1,
+      limit: limit ? Math.min(2000, Math.max(1, parseInt(limit as string) || 1000)) : 1000,
+      sortBy: typeof sortBy === 'string' ? sortBy : 'createdAt',
+      sortOrder: (sortOrder as 'asc' | 'desc') || 'desc',
+    } as any);
 
     res.json({ success: true, data: result.data, pagination: result.pagination });
   } catch (error) {

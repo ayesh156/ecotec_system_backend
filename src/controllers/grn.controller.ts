@@ -137,7 +137,7 @@ export const createGRN = async (req: AuthRequest, res: Response, next: NextFunct
 export const getGRNs = async (req: AuthRequest, res: Response, next: NextFunction) => {
   try {
     const shopId = getShopId();
-    const { status: rawStatus, paymentStatus: rawPaymentStatus, supplierId, search, page = '1', limit = '20' } = req.query;
+    const { status: rawStatus, paymentStatus: rawPaymentStatus, supplierId, search, page = '1', limit = '1000', sortBy = 'createdAt', sortOrder = 'desc' } = req.query;
 
     // Normalize enum query params to uppercase for Prisma
     const status = rawStatus ? (rawStatus as string).toUpperCase() : undefined;
@@ -155,13 +155,17 @@ export const getGRNs = async (req: AuthRequest, res: Response, next: NextFunctio
       ];
     }
 
-    const pageNum = Math.max(1, parseInt(page as string) || 1);
-    const limitNum = Math.min(100, Math.max(1, parseInt(limit as string) || 20));
+    const pageNum = page ? Math.max(1, parseInt(page as string) || 1) : 1;
+    const limitNum = limit ? Math.min(2000, Math.max(1, parseInt(limit as string) || 1000)) : 1000;
     const skip = (pageNum - 1) * limitNum;
+
+    const validSortFields = ['createdAt', 'date', 'grnNumber', 'totalAmount'];
+    const sortField = typeof sortBy === 'string' && validSortFields.includes(sortBy) ? sortBy : 'createdAt';
+    const orderBy = { [sortField]: (sortOrder as 'asc' | 'desc') || 'desc' };
 
     const [grns, total] = await Promise.all([
       prisma.gRN.findMany({
-        where, orderBy: { date: 'desc' }, skip, take: limitNum,
+        where, orderBy, skip, take: limitNum,
         include: { supplier: { select: { id: true, name: true, phone: true } }, items: true, payments: true, _count: { select: { reminders: true } } },
       }),
       prisma.gRN.count({ where }),
@@ -401,3 +405,5 @@ export const downloadGRNPDF = async (req: AuthRequest, res: Response, next: Next
     res.send(pdfBuffer);
   } catch (error) { next(error); }
 };
+
+export const getAllGRNs = getGRNs;

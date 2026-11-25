@@ -21,7 +21,7 @@ export const updateShop = async (req: Request, res: Response, next: NextFunction
     const userRole = authReq.user?.role;
 
     const updateData: any = {};
-    const { name, subName, tagline, description, logo, address, phone, email, website, businessRegNo, taxId, currency, taxRate, hiddenSections, adminHiddenSections, themeMode, accentColor } = req.body;
+    const { name, subName, tagline, description, logo, address, phone, email, website, instagram, tiktok, youtube, businessRegNo, taxId, currency, taxRate, hiddenSections, adminHiddenSections, themeMode, accentColor } = req.body;
 
     if (name !== undefined) updateData.name = name;
     if (subName !== undefined) updateData.subName = subName;
@@ -32,6 +32,9 @@ export const updateShop = async (req: Request, res: Response, next: NextFunction
     if (phone !== undefined) updateData.phone = phone;
     if (email !== undefined) updateData.email = email;
     if (website !== undefined) updateData.website = website;
+    if (instagram !== undefined) updateData.instagram = instagram;
+    if (tiktok !== undefined) updateData.tiktok = tiktok;
+    if (youtube !== undefined) updateData.youtube = youtube;
     if (businessRegNo !== undefined) updateData.businessRegNo = businessRegNo;
     if (taxId !== undefined) updateData.taxId = taxId;
     if (currency !== undefined) updateData.currency = currency;

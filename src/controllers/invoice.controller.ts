@@ -119,18 +119,18 @@ export const getAllInvoices = async (
 
     const {
       page = '1',
-      limit = '10',
+      limit = '1000',
       status,
       customerId,
       startDate,
       endDate,
       search,
-      sortBy = 'date',
+      sortBy = 'createdAt',
       sortOrder = 'desc',
     } = req.query;
 
-    const pageNum = Math.max(1, parseInt(page as string) || 1);
-    const limitNum = Math.min(100, Math.max(1, parseInt(limit as string) || 10)); // Max 100 per page
+    const pageNum = page ? Math.max(1, parseInt(page as string) || 1) : 1;
+    const limitNum = limit ? Math.min(2000, Math.max(1, parseInt(limit as string) || 1000)) : 1000;
     const skip = (pageNum - 1) * limitNum;
 
     // Build filter conditions
@@ -165,8 +165,8 @@ export const getAllInvoices = async (
     }
 
     // Build sort options - validate sortBy to prevent invalid fields
-    const validSortFields = ['date', 'total', 'customerName', 'status', 'invoiceNumber', 'createdAt'];
-    const sortField = validSortFields.includes(sortBy as string) ? (sortBy as string) : 'date';
+    const validSortFields = ['createdAt', 'date', 'total', 'customerName', 'status', 'invoiceNumber'];
+    const sortField = validSortFields.includes(sortBy as string) ? (sortBy as string) : 'createdAt';
     const orderBy: Prisma.InvoiceOrderByWithRelationInput = {
       [sortField]: (sortOrder as 'asc' | 'desc') || 'desc',
     };
@@ -347,7 +347,7 @@ export const createInvoice = async (
       shopId, // Can be provided in request body
     } = req.body;
 
-    console.log('📝 Creating invoice:', { customerId, itemCount: items?.length, tax, discount, dueDate, paymentMethod, salesChannel, paidAmount });
+    // console.log('📝 Creating invoice:', { customerId, itemCount: items?.length, tax, discount, dueDate, paymentMethod, salesChannel, paidAmount });
 
     // 🔐 SECURITY: Verify user has shop access
     if (!req.user?.shopId) {
@@ -409,7 +409,7 @@ export const createInvoice = async (
         if (product) {
           validProductId = item.productId;
         } else {
-          console.log(`⚠️ Product not found: ${item.productId} (${item.productName}) - treating as quick-add item`);
+          // console.log(`⚠️ Product not found: ${item.productId} (${item.productName}) - treating as quick-add item`);
         }
       }
 
@@ -431,16 +431,16 @@ export const createInvoice = async (
       });
     }
 
-    // Calculate totals using strict Number arithmetic to eliminate string concatenation
-    const safeTax = Number(tax) || 0;
-    const safeDiscount = Number(discount) || 0;
-    const safePaidAmount = Number(paidAmount) || 0;
+    // Calculate totals using strict Number arithmetic and clamp discount to [0, subtotal]
+    const safeTax = Math.max(0, Number(tax) || 0);
+    const safePaidAmount = Math.max(0, Number(paidAmount) || 0);
     const subtotal = validatedItems.reduce((sum: number, item) => {
       return sum + item.total;
     }, 0);
+    const safeDiscount = Math.min(Math.max(0, Number(discount) || 0), subtotal);
 
-    const total = subtotal + safeTax - safeDiscount;
-    const dueAmount = total - safePaidAmount;
+    const total = Math.max(0, subtotal + safeTax - safeDiscount);
+    const dueAmount = Math.max(0, total - safePaidAmount);
     const status = calculateInvoiceStatus(total, safePaidAmount);
 
     // 🔒 STRICT: If the client supplied a valid 10-digit document number, USE IT EXACTLY.
@@ -736,7 +736,7 @@ export const updateInvoice = async (
               });
             }
 
-            console.log(`📦 Stock adjusted for product ${productId}: ${difference > 0 ? '-' : '+'}${Math.abs(difference)} (old: ${oldQty}, new: ${newQty})`);
+            // console.log(`📦 Stock adjusted for product ${productId}: ${difference > 0 ? '-' : '+'}${Math.abs(difference)} (old: ${oldQty}, new: ${newQty})`);
           }
         }
         
@@ -852,13 +852,32 @@ export const deleteInvoice = async (
 
     // Delete in transaction (restore stock)
     await prisma.$transaction(async (tx) => {
-      // Restore product stock (only for items with valid productId)
+      // Restore product stock and record return movement
       for (const item of invoice.items) {
         if (item.productId) {
-          await tx.product.update({
+          const updatedProduct = await tx.product.update({
             where: { id: item.productId },
             data: {
               stock: { increment: item.quantity },
+              totalSold: { decrement: item.quantity },
+            },
+          });
+
+          // ✅ AUDIT: Record return/cancellation stock movement
+          await tx.stockMovement.create({
+            data: {
+              productId: item.productId,
+              type: 'RETURN',
+              quantity: item.quantity,
+              previousStock: updatedProduct.stock - item.quantity,
+              newStock: updatedProduct.stock,
+              referenceId: invoice.id,
+              referenceNumber: invoice.invoiceNumber,
+              referenceType: 'invoice_deleted',
+              unitPrice: Number(item.unitPrice),
+              shopId: invoice.shopId,
+              notes: `Stock returned due to invoice #${invoice.invoiceNumber} deletion`,
+              createdBy: req.user?.id,
             },
           });
         }
@@ -1434,7 +1453,7 @@ export const sendInvoiceViaEmail = async (
       });
     }
 
-    console.log(`✅ Invoice email sent to ${invoice.customer.email} for Invoice #${invoice.invoiceNumber}`);
+    // console.log(`✅ Invoice email sent to ${invoice.customer.email} for Invoice #${invoice.invoiceNumber}`);
 
     // Update invoice with email sent status
     try {
@@ -1732,7 +1751,7 @@ export const sendInvoiceEmailWithPDF = async (
       });
     }
 
-    console.log(`✅ Invoice email sent to ${invoice.customer.email} for Invoice #${invoice.invoiceNumber}`);
+    // console.log(`✅ Invoice email sent to ${invoice.customer.email} for Invoice #${invoice.invoiceNumber}`);
 
     // Update invoice with email sent status
     try {
