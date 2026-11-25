@@ -153,8 +153,8 @@ app.use(cookieParser());
 
 // 4. CORS Configuration (Ultra Smart Shop validated standard)
 const allowedOrigins = [
-  'https://ecotec.ecosystemlk.app',
-  'https://api.ecotec.ecosystemlk.app',
+  'https://ecotec.nebulainfinite.com',
+  'https://api-ecotec.nebulainfinite.com',
   'http://localhost:5173',
   'http://127.0.0.1:5173',
   'http://localhost:3000',
@@ -169,12 +169,12 @@ app.use(cors({
     const cleanOrigin = origin.replace(/\/+$/, '');
     const isAllowed = allowedOrigins.some(item => cleanOrigin === item.replace(/\/+$/, '')) ||
                       /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(cleanOrigin) ||
-                      /\.ecosystemlk\.app$/i.test(cleanOrigin);
+                      /\.nebulainfinite\.com$/i.test(cleanOrigin);
 
     if (isAllowed) {
       return callback(null, cleanOrigin);
     }
-    return callback(null, 'https://ecotec.ecosystemlk.app');
+    return callback(null, 'https://ecotec.nebulainfinite.com');
   },
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
