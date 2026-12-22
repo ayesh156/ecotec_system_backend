@@ -1,0 +1,934 @@
+[
+  {
+    "legacyId": 35,
+    "estimateNumber": "12",
+    "legacyCustomerId": 213,
+    "originalCustomerId": 213,
+    "date": "2024-07-15",
+    "validityDate": "2024-07-25",
+    "subtotal": 9000,
+    "grandTotal": 9000,
+    "notes": "Estimate\n\nSub\n\nThis estimate is an approximation and is not guaranteed. The estimate is based on information\nprovided from the client regarding project requirements. Actual cost may change once all project\nelements are finalized or negotiated. Prior to any changes of cost, the client will be notified.\nEstimate valid for 30 days.",
+    "terms": "BANK TRANSFER DETAILS;\nACCOUNT NAME : ECOTEC COMPUTER SOLUTIONS;\nACCOUNT NUMBER : 89720269;\nBANK NAME : BOC - MAKANDURA BRANCH",
+    "items": [
+      {
+        "legacyId": 20,
+        "description": "HAVIT HV-MS753 WIRED MOUSE (03M)",
+        "productName": "HAVIT HV-MS753 WIRED MOUSE (03M)",
+        "quantity": 1,
+        "unitPrice": 1000,
+        "total": 1000
+      },
+      {
+        "legacyId": 21,
+        "description": "HAVIT KB2006 WIRED KEYBOARD (03M)",
+        "productName": "HAVIT KB2006 WIRED KEYBOARD (03M)",
+        "quantity": 1,
+        "unitPrice": 1850,
+        "total": 1850
+      },
+      {
+        "legacyId": 22,
+        "description": "JEDEL K13 KEYBOARD (03M)",
+        "productName": "JEDEL K13 KEYBOARD (03M)",
+        "quantity": 1,
+        "unitPrice": 1250,
+        "total": 1250
+      },
+      {
+        "legacyId": 23,
+        "description": "JEDEL K11 KEYBOARD (03M)",
+        "productName": "JEDEL K11 KEYBOARD (03M)",
+        "quantity": 1,
+        "unitPrice": 1250,
+        "total": 1250
+      },
+      {
+        "legacyId": 24,
+        "description": "MICROPACK M101 WIRED MOUSE (06M)",
+        "productName": "MICROPACK M101 WIRED MOUSE (06M)",
+        "quantity": 1,
+        "unitPrice": 1900,
+        "total": 1900
+      },
+      {
+        "legacyId": 25,
+        "description": "MICROPACK M100 WIRED MOUSE (06M)",
+        "productName": "MICROPACK M100 WIRED MOUSE (06M)",
+        "quantity": 1,
+        "unitPrice": 1750,
+        "total": 1750
+      }
+    ]
+  },
+  {
+    "legacyId": 36,
+    "estimateNumber": "13",
+    "legacyCustomerId": 247,
+    "originalCustomerId": 247,
+    "date": "2024-08-12",
+    "validityDate": "2024-08-31",
+    "subtotal": 135000,
+    "grandTotal": 135000,
+    "notes": "This estimate is an approximation and is not guaranteed. The estimate is based on information\nprovided from the client regarding project requirements. Actual cost may change once all project\nelements are finalized or negotiated. Prior to any changes of cost, the client will be notified.\nEstimate valid for 30 days.",
+    "terms": "BANK TRANSFER DETAILS;\nACCOUNT NAME : ECOTEC COMPUTER SOLUTIONS;\nACCOUNT NUMBER : 89720269;\nBANK NAME : BOC - MAKANDURA BRANCH",
+    "items": [
+      {
+        "legacyId": 27,
+        "description": "ACER EXTENSA 15 I3-12TH GEN LAPTOP (01Y)",
+        "productName": "ACER EXTENSA 15 I3-12TH GEN LAPTOP (01Y)",
+        "quantity": 1,
+        "unitPrice": 135000,
+        "total": 135000
+      }
+    ]
+  },
+  {
+    "legacyId": 37,
+    "estimateNumber": "14",
+    "legacyCustomerId": 260,
+    "originalCustomerId": 260,
+    "date": "2024-10-01",
+    "validityDate": "2024-10-31",
+    "subtotal": 27000,
+    "grandTotal": 27000,
+    "notes": "This estimate is an approximation and is not guaranteed. The estimate is based on information\nprovided from the client regarding project requirements. Actual cost may change once all project\nelements are finalized or negotiated. Prior to any changes of cost, the client will be notified.\nEstimate valid for 30 days.",
+    "terms": "BANK TRANSFER DETAILS;\nACCOUNT NAME : ECOTEC COMPUTER SOLUTIONS;\nACCOUNT NUMBER : 89720269;\nBANK NAME : BOC - MAKANDURA BRANCH",
+    "items": [
+      {
+        "legacyId": 29,
+        "description": "White Ceramic Mug with Box (N/W)",
+        "productName": "White Ceramic Mug with Box (N/W)",
+        "quantity": 45,
+        "unitPrice": 600,
+        "total": 27000
+      }
+    ]
+  },
+  {
+    "legacyId": 38,
+    "estimateNumber": "15",
+    "legacyCustomerId": 100,
+    "originalCustomerId": 100,
+    "date": "2024-10-16",
+    "validityDate": "2024-11-30",
+    "subtotal": 6000,
+    "grandTotal": 6000,
+    "notes": "This estimate is an approximation and is not guaranteed. The estimate is based on information\nprovided from the client regarding project requirements. Actual cost may change once all project\nelements are finalized or negotiated. Prior to any changes of cost, the client will be notified.\nEstimate valid for 30 days.",
+    "terms": "BANK TRANSFER DETAILS;\nACCOUNT NAME : ECOTEC COMPUTER SOLUTIONS;\nACCOUNT NUMBER : 89720269;\nBANK NAME : BOC - MAKANDURA BRANCH",
+    "items": [
+      {
+        "legacyId": 32,
+        "description": "KEYKO KT-1272 HRT (12V 7.2AH) UPS BATTERY (01Y)",
+        "productName": "KEYKO KT-1272 HRT (12V 7.2AH) UPS BATTERY (01Y)",
+        "quantity": 1,
+        "unitPrice": 5500,
+        "total": 5500
+      },
+      {
+        "legacyId": 33,
+        "description": "INSTALLATION & SERVICE CHARGES (N/W)",
+        "productName": "INSTALLATION & SERVICE CHARGES (N/W)",
+        "quantity": 1,
+        "unitPrice": 500,
+        "total": 500
+      }
+    ]
+  },
+  {
+    "legacyId": 39,
+    "estimateNumber": "16",
+    "legacyCustomerId": 100,
+    "originalCustomerId": 100,
+    "date": "2025-04-15",
+    "validityDate": "2025-05-15",
+    "subtotal": 10000,
+    "grandTotal": 10000,
+    "notes": "This estimate is an approximation and is not guaranteed. The estimate is based on information\nprovided from the client regarding project requirements. Actual cost may change once all project\nelements are finalized or negotiated. Prior to any changes of cost, the client will be notified.\nEstimate valid for 30 days.",
+    "terms": "BANK TRANSFER DETAILS;\nACCOUNT NAME : ECOTEC COMPUTER SOLUTIONS;\nACCOUNT NUMBER : 89720269;\nBANK NAME : BOC - MAKANDURA BRANCH",
+    "items": [
+      {
+        "legacyId": 41,
+        "description": "DESKTOP PC FULL SERVICE (ENTRY LEVEL) (N/W)",
+        "productName": "DESKTOP PC FULL SERVICE (ENTRY LEVEL) (N/W)",
+        "quantity": 2,
+        "unitPrice": 3000,
+        "total": 6000
+      },
+      {
+        "legacyId": 42,
+        "description": "PRINTER FULL SERVICE (LASER) (N/W)",
+        "productName": "PRINTER FULL SERVICE (LASER) (N/W)",
+        "quantity": 1,
+        "unitPrice": 3000,
+        "total": 3000
+      },
+      {
+        "legacyId": 43,
+        "description": "PRINTER INSTALLTION & SERVICE CHARGES (N/W)",
+        "productName": "PRINTER INSTALLTION & SERVICE CHARGES (N/W)",
+        "quantity": 1,
+        "unitPrice": 1000,
+        "total": 1000
+      }
+    ]
+  },
+  {
+    "legacyId": 40,
+    "estimateNumber": "17",
+    "legacyCustomerId": 110,
+    "originalCustomerId": 110,
+    "date": "2025-07-01",
+    "validityDate": "2025-07-31",
+    "subtotal": 136460,
+    "grandTotal": 136460,
+    "notes": "This estimate is an approximation and is not guaranteed. The estimate is based on information\nprovided from the client regarding project requirements. Actual cost may change once all project\nelements are finalized or negotiated. Prior to any changes of cost, the client will be notified.\nEstimate valid for 30 days.",
+    "terms": "BANK TRANSFER DETAILS;\nACCOUNT NAME : ECOTEC COMPUTER SOLUTIONS;\nACCOUNT NUMBER : 89720269;\nBANK NAME : BOC - MAKANDURA BRANCH",
+    "items": [
+      {
+        "legacyId": 114,
+        "description": "HIKVISION (DS-7108HGHI-M1/T) 8CH DVR (02Y)",
+        "productName": "HIKVISION (DS-7108HGHI-M1/T) 8CH DVR (02Y)",
+        "quantity": 1,
+        "unitPrice": 14500,
+        "total": 14500
+      },
+      {
+        "legacyId": 115,
+        "description": "HIKVISION (DS-2CE76K0T-LPFS) 3K SMART HYBRID DOME CAMERA (02Y)",
+        "productName": "HIKVISION (DS-2CE76K0T-LPFS) 3K SMART HYBRID DOME CAMERA (02Y)",
+        "quantity": 2,
+        "unitPrice": 7500,
+        "total": 15000
+      },
+      {
+        "legacyId": 116,
+        "description": "HIKVISION (DS-2CE10DF3T-PF) 2MP COLORVU MINI BULLET GOLD LINE CAMERA (02Y)",
+        "productName": "HIKVISION (DS-2CE10DF3T-PF) 2MP COLORVU MINI BULLET GOLD LINE CAMERA (02Y)",
+        "quantity": 2,
+        "unitPrice": 9500,
+        "total": 19000
+      },
+      {
+        "legacyId": 117,
+        "description": "OCEAN FULL COPPER COAXIAL CABLE (PRICE PER METER) (N/W)",
+        "productName": "OCEAN FULL COPPER COAXIAL CABLE (PRICE PER METER) (N/W)",
+        "quantity": 50,
+        "unitPrice": 75,
+        "total": 3750
+      },
+      {
+        "legacyId": 118,
+        "description": "ACL FLEXIBLE TT CABLE (PRICE PER METER) (N/W)",
+        "productName": "ACL FLEXIBLE TT CABLE (PRICE PER METER) (N/W)",
+        "quantity": 50,
+        "unitPrice": 85,
+        "total": 4250
+      },
+      {
+        "legacyId": 119,
+        "description": "REDLINK RL-5012-HD (01Y)",
+        "productName": "REDLINK RL-5012-HD (01Y)",
+        "quantity": 4,
+        "unitPrice": 990,
+        "total": 3960
+      },
+      {
+        "legacyId": 120,
+        "description": "3U CABIN RACK DVR / NVR (N/W)",
+        "productName": "3U CABIN RACK DVR / NVR (N/W)",
+        "quantity": 1,
+        "unitPrice": 2500,
+        "total": 2500
+      },
+      {
+        "legacyId": 121,
+        "description": "HIKVISION 19\" LED MONITOR (02Y)",
+        "productName": "HIKVISION 19\" LED MONITOR (02Y)",
+        "quantity": 1,
+        "unitPrice": 21500,
+        "total": 21500
+      },
+      {
+        "legacyId": 122,
+        "description": "PROLINK 650VA (PRO700SFC) UPS (02Y)",
+        "productName": "PROLINK 650VA (PRO700SFC) UPS (02Y)",
+        "quantity": 1,
+        "unitPrice": 10500,
+        "total": 10500
+      },
+      {
+        "legacyId": 123,
+        "description": "WD PURPLE 1TB SURVEILLANCE HARD DRIVE (02Y)",
+        "productName": "WD PURPLE 1TB SURVEILLANCE HARD DRIVE (02Y)",
+        "quantity": 1,
+        "unitPrice": 19500,
+        "total": 19500
+      },
+      {
+        "legacyId": 124,
+        "description": "CCTV MATERIAL CHARGES (N/W)",
+        "productName": "CCTV MATERIAL CHARGES (N/W)",
+        "quantity": 1,
+        "unitPrice": 10000,
+        "total": 10000
+      },
+      {
+        "legacyId": 125,
+        "description": "CCTV INSTALLATION & SERVICE CHARGES (PER CAMERA) (N/W)",
+        "productName": "CCTV INSTALLATION & SERVICE CHARGES (PER CAMERA) (N/W)",
+        "quantity": 4,
+        "unitPrice": 3000,
+        "total": 12000
+      }
+    ]
+  },
+  {
+    "legacyId": 41,
+    "estimateNumber": "18",
+    "legacyCustomerId": 329,
+    "originalCustomerId": 329,
+    "date": "2025-08-29",
+    "validityDate": "2025-09-30",
+    "subtotal": 65800,
+    "grandTotal": 65800,
+    "notes": "This estimate is an approximation and is not guaranteed. The estimate is based on information\nprovided from the client regarding project requirements. Actual cost may change once all project\nelements are finalized or negotiated. Prior to any changes of cost, the client will be notified.\nEstimate valid for 30 days.",
+    "terms": "BANK TRANSFER DETAILS;\nACCOUNT NAME : ECOTEC COMPUTER SOLUTIONS;\nACCOUNT NUMBER : 89720269;\nBANK NAME : BOC - MAKANDURA BRANCH",
+    "items": [
+      {
+        "legacyId": 127,
+        "description": "INTEL CORE I5 6TH GEN SYSTEM UNIT (USED) (03M)",
+        "productName": "INTEL CORE I5 6TH GEN SYSTEM UNIT (USED) (03M)",
+        "quantity": 1,
+        "unitPrice": 27900,
+        "total": 27900
+      },
+      {
+        "legacyId": 128,
+        "description": "LEXAR NS100 128GB SATA SSD (03Y)",
+        "productName": "LEXAR NS100 128GB SATA SSD (03Y)",
+        "quantity": 1,
+        "unitPrice": 5900,
+        "total": 5900
+      },
+      {
+        "legacyId": 129,
+        "description": "VIEWSONIC 24\" IPS MONITOR (USED) (03M)",
+        "productName": "VIEWSONIC 24\" IPS MONITOR (USED) (03M)",
+        "quantity": 1,
+        "unitPrice": 14500,
+        "total": 14500
+      },
+      {
+        "legacyId": 130,
+        "description": "MEETION K100 USB KEYBOARD (03M)",
+        "productName": "MEETION K100 USB KEYBOARD (03M)",
+        "quantity": 1,
+        "unitPrice": 1500,
+        "total": 1500
+      },
+      {
+        "legacyId": 131,
+        "description": "RAPOO N200 OPTICAL MOUSE (01Y)",
+        "productName": "RAPOO N200 OPTICAL MOUSE (01Y)",
+        "quantity": 1,
+        "unitPrice": 1500,
+        "total": 1500
+      },
+      {
+        "legacyId": 132,
+        "description": "HAVIT HV-MP838 MOUSE PAD (N/W)",
+        "productName": "HAVIT HV-MP838 MOUSE PAD (N/W)",
+        "quantity": 1,
+        "unitPrice": 500,
+        "total": 500
+      },
+      {
+        "legacyId": 133,
+        "description": "MEETION MT-SP2010 USB 2.0 SPEAKER (03M)",
+        "productName": "MEETION MT-SP2010 USB 2.0 SPEAKER (03M)",
+        "quantity": 1,
+        "unitPrice": 2000,
+        "total": 2000
+      },
+      {
+        "legacyId": 134,
+        "description": "PROLINK 650VA (PRO700SFC) UPS (02Y)",
+        "productName": "PROLINK 650VA (PRO700SFC) UPS (02Y)",
+        "quantity": 1,
+        "unitPrice": 10500,
+        "total": 10500
+      },
+      {
+        "legacyId": 135,
+        "description": "HDMI 1.5M CABLE (4K 60Hz) (N/W)",
+        "productName": "HDMI 1.5M CABLE (4K 60Hz) (N/W)",
+        "quantity": 1,
+        "unitPrice": 1000,
+        "total": 1000
+      },
+      {
+        "legacyId": 136,
+        "description": "POWER CABLE WITH FUSED 1.2M (DESKTOP) (N/W)",
+        "productName": "POWER CABLE WITH FUSED 1.2M (DESKTOP) (N/W)",
+        "quantity": 1,
+        "unitPrice": 500,
+        "total": 500
+      }
+    ]
+  },
+  {
+    "legacyId": 42,
+    "estimateNumber": "19",
+    "legacyCustomerId": 334,
+    "originalCustomerId": 334,
+    "date": "2025-09-03",
+    "validityDate": "2025-09-30",
+    "subtotal": 30000,
+    "grandTotal": 30000,
+    "notes": "This estimate is an approximation and is not guaranteed. The estimate is based on information\nprovided from the client regarding project requirements. Actual cost may change once all project\nelements are finalized or negotiated. Prior to any changes of cost, the client will be notified.\nEstimate valid for 30 days.",
+    "terms": "BANK TRANSFER DETAILS;\nACCOUNT NAME : ECOTEC COMPUTER SOLUTIONS;\nACCOUNT NUMBER : 89720269;\nBANK NAME : BOC - MAKANDURA BRANCH",
+    "items": [
+      {
+        "legacyId": 137,
+        "description": "PROLINK 12V (8.2AH) UPS BATTERY (01Y)",
+        "productName": "PROLINK 12V (8.2AH) UPS BATTERY (01Y)",
+        "quantity": 6,
+        "unitPrice": 5000,
+        "total": 30000
+      }
+    ]
+  },
+  {
+    "legacyId": 43,
+    "estimateNumber": "20",
+    "legacyCustomerId": 247,
+    "originalCustomerId": 247,
+    "date": "2025-10-21",
+    "validityDate": "2025-10-31",
+    "subtotal": 210500,
+    "grandTotal": 210500,
+    "notes": "This estimate is an approximation and is not guaranteed. The estimate is based on information\nprovided from the client regarding project requirements. Actual cost may change once all project\nelements are finalized or negotiated. Prior to any changes of cost, the client will be notified.\nEstimate valid for 30 days.",
+    "terms": "BANK TRANSFER DETAILS;\nACCOUNT NAME : ECOTEC COMPUTER SOLUTIONS;\nACCOUNT NUMBER : 89720269;\nBANK NAME : BOC - MAKANDURA BRANCH",
+    "items": [
+      {
+        "legacyId": 139,
+        "description": "ACER ASPIRE A15-51P-56XV CORE 5 120U LAPTOP (02Y)",
+        "productName": "ACER ASPIRE A15-51P-56XV CORE 5 120U LAPTOP (02Y)",
+        "quantity": 1,
+        "unitPrice": 210500,
+        "total": 210500
+      }
+    ]
+  },
+  {
+    "legacyId": 44,
+    "estimateNumber": "21",
+    "legacyCustomerId": 63,
+    "originalCustomerId": 63,
+    "date": "2025-11-17",
+    "validityDate": "2025-11-30",
+    "subtotal": 197500,
+    "grandTotal": 197500,
+    "notes": "This estimate is an approximation and is not guaranteed. The estimate is based on information\nprovided from the client regarding project requirements. Actual cost may change once all project\nelements are finalized or negotiated. Prior to any changes of cost, the client will be notified.\nEstimate valid for 30 days.",
+    "terms": "BANK TRANSFER DETAILS;\nACCOUNT NAME : ECOTEC COMPUTER SOLUTIONS;\nACCOUNT NUMBER : 89720269;\nBANK NAME : BOC - MAKANDURA BRANCH",
+    "items": [
+      {
+        "legacyId": 153,
+        "description": "LENOVO V15 G5 IRU I3-1315U 13TH GEN LAPTOP (03Y)",
+        "productName": "LENOVO V15 G5 IRU I3-1315U 13TH GEN LAPTOP (03Y)",
+        "quantity": 1,
+        "unitPrice": 197500,
+        "total": 197500
+      }
+    ]
+  },
+  {
+    "legacyId": 45,
+    "estimateNumber": "22",
+    "legacyCustomerId": 63,
+    "originalCustomerId": 63,
+    "date": "2025-11-19",
+    "validityDate": "2025-11-30",
+    "subtotal": 299500,
+    "grandTotal": 299500,
+    "notes": "This estimate is an approximation and is not guaranteed. The estimate is based on information\nprovided from the client regarding project requirements. Actual cost may change once all project\nelements are finalized or negotiated. Prior to any changes of cost, the client will be notified.\nEstimate valid for 30 days.",
+    "terms": "BANK TRANSFER DETAILS;\nACCOUNT NAME : ECOTEC COMPUTER SOLUTIONS;\nACCOUNT NUMBER : 89720269;\nBANK NAME : BOC - MAKANDURA BRANCH",
+    "items": [
+      {
+        "legacyId": 150,
+        "description": "LENOVO THINKBOOK 16 G7 CORE ULTRA 5 125U 14TH GEN LAPTOP (03Y)",
+        "productName": "LENOVO THINKBOOK 16 G7 CORE ULTRA 5 125U 14TH GEN LAPTOP (03Y)",
+        "quantity": 1,
+        "unitPrice": 299500,
+        "total": 299500
+      }
+    ]
+  },
+  {
+    "legacyId": 46,
+    "estimateNumber": "23",
+    "legacyCustomerId": 63,
+    "originalCustomerId": 63,
+    "date": "2025-11-19",
+    "validityDate": "2025-11-30",
+    "subtotal": 267500,
+    "grandTotal": 267500,
+    "notes": "This estimate is an approximation and is not guaranteed. The estimate is based on information\nprovided from the client regarding project requirements. Actual cost may change once all project\nelements are finalized or negotiated. Prior to any changes of cost, the client will be notified.\nEstimate valid for 30 days.",
+    "terms": "BANK TRANSFER DETAILS;\nACCOUNT NAME : ECOTEC COMPUTER SOLUTIONS;\nACCOUNT NUMBER : 89720269;\nBANK NAME : BOC - MAKANDURA BRANCH",
+    "items": [
+      {
+        "legacyId": 151,
+        "description": "LENOVO V15 G5 I5 210H 13TH GEN LAPTOP (03Y)",
+        "productName": "LENOVO V15 G5 I5 210H 13TH GEN LAPTOP (03Y)",
+        "quantity": 1,
+        "unitPrice": 267500,
+        "total": 267500
+      }
+    ]
+  },
+  {
+    "legacyId": 48,
+    "estimateNumber": "24",
+    "legacyCustomerId": 377,
+    "originalCustomerId": 377,
+    "date": "2026-01-09",
+    "validityDate": "2026-01-31",
+    "subtotal": 376000,
+    "grandTotal": 376000,
+    "notes": "This estimate is an approximation and is not guaranteed. The estimate is based on information\nprovided from the client regarding project requirements. Actual cost may change once all project\nelements are finalized or negotiated. Prior to any changes of cost, the client will be notified.\nEstimate valid for 30 days.",
+    "terms": "BANK TRANSFER DETAILS;\nACCOUNT NAME : ECOTEC COMPUTER SOLUTIONS;\nACCOUNT NUMBER : 89720269;\nBANK NAME : BOC - MAKANDURA BRANCH",
+    "items": [
+      {
+        "legacyId": 154,
+        "description": "LENOVO THINKBOOK 16 G8 CORE ULTRA 7 255H LAPTOP (03Y)",
+        "productName": "LENOVO THINKBOOK 16 G8 CORE ULTRA 7 255H LAPTOP (03Y)",
+        "quantity": 1,
+        "unitPrice": 376000,
+        "total": 376000
+      }
+    ]
+  },
+  {
+    "legacyId": 49,
+    "estimateNumber": "25",
+    "legacyCustomerId": 79,
+    "originalCustomerId": 79,
+    "date": "2026-01-09",
+    "validityDate": "2026-01-31",
+    "subtotal": 369000,
+    "grandTotal": 369000,
+    "notes": "This estimate is an approximation and is not guaranteed. The estimate is based on information\nprovided from the client regarding project requirements. Actual cost may change once all project\nelements are finalized or negotiated. Prior to any changes of cost, the client will be notified.\nEstimate valid for 30 days.",
+    "terms": "BANK TRANSFER DETAILS;\nACCOUNT NAME : ECOTEC COMPUTER SOLUTIONS;\nACCOUNT NUMBER : 89720269;\nBANK NAME : BOC - MAKANDURA BRANCH",
+    "items": [
+      {
+        "legacyId": 155,
+        "description": "ASUS TUF GAMING F16 FX607VU CORE 5 15TH GEN LAPTOP (02Y)",
+        "productName": "ASUS TUF GAMING F16 FX607VU CORE 5 15TH GEN LAPTOP (02Y)",
+        "quantity": 1,
+        "unitPrice": 369000,
+        "total": 369000
+      }
+    ]
+  },
+  {
+    "legacyId": 50,
+    "estimateNumber": "26",
+    "legacyCustomerId": 60,
+    "originalCustomerId": 60,
+    "date": "2026-02-16",
+    "validityDate": "2026-02-28",
+    "subtotal": 131250,
+    "grandTotal": 131250,
+    "notes": "This estimate is an approximation and is not guaranteed. The estimate is based on information\nprovided from the client regarding project requirements. Actual cost may change once all project\nelements are finalized or negotiated. Prior to any changes of cost, the client will be notified.\nEstimate valid for 30 days.",
+    "terms": "BANK TRANSFER DETAILS;\nACCOUNT NAME : ECOTEC COMPUTER SOLUTIONS;\nACCOUNT NUMBER : 89720269;\nBANK NAME : BOC - MAKANDURA BRANCH",
+    "items": [
+      {
+        "legacyId": 165,
+        "description": "INTEL I3 6TH GEN SYSTEM UNIT (03M)",
+        "productName": "INTEL I3 6TH GEN SYSTEM UNIT (03M)",
+        "quantity": 1,
+        "unitPrice": 28500,
+        "total": 28500
+      },
+      {
+        "legacyId": 166,
+        "description": "I-O DATA 17\" SQUARE LED MONITOR (USED) (03M)",
+        "productName": "I-O DATA 17\" SQUARE LED MONITOR (USED) (03M)",
+        "quantity": 1,
+        "unitPrice": 6500,
+        "total": 6500
+      },
+      {
+        "legacyId": 167,
+        "description": "PROLINK 650VA (PRO701SFC-B) UPS (02Y)",
+        "productName": "PROLINK 650VA (PRO701SFC-B) UPS (02Y)",
+        "quantity": 1,
+        "unitPrice": 10500,
+        "total": 10500
+      },
+      {
+        "legacyId": 168,
+        "description": "HAVIT KB376 MULTIMEDIA KEYBOARD (06M)",
+        "productName": "HAVIT KB376 MULTIMEDIA KEYBOARD (06M)",
+        "quantity": 1,
+        "unitPrice": 2000,
+        "total": 2000
+      },
+      {
+        "legacyId": 169,
+        "description": "HAVIT MS71 OPTICAL MOUSE (06M)",
+        "productName": "HAVIT MS71 OPTICAL MOUSE (06M)",
+        "quantity": 1,
+        "unitPrice": 1250,
+        "total": 1250
+      },
+      {
+        "legacyId": 170,
+        "description": "KISONLI V310 MULTIMEDIA USB SPEAKER (03M)",
+        "productName": "KISONLI V310 MULTIMEDIA USB SPEAKER (03M)",
+        "quantity": 1,
+        "unitPrice": 1000,
+        "total": 1000
+      },
+      {
+        "legacyId": 171,
+        "description": "HAVIT HV-MP838 MOUSE PAD (N/W)",
+        "productName": "HAVIT HV-MP838 MOUSE PAD (N/W)",
+        "quantity": 1,
+        "unitPrice": 500,
+        "total": 500
+      },
+      {
+        "legacyId": 172,
+        "description": "POWER CABLE WITH FUSED 1.2M (DESKTOP) (N/W)",
+        "productName": "POWER CABLE WITH FUSED 1.2M (DESKTOP) (N/W)",
+        "quantity": 2,
+        "unitPrice": 500,
+        "total": 1000
+      },
+      {
+        "legacyId": 173,
+        "description": "D-SUB CABLE 1.5M (NORMAL) (N/W)",
+        "productName": "D-SUB CABLE 1.5M (NORMAL) (N/W)",
+        "quantity": 1,
+        "unitPrice": 500,
+        "total": 500
+      },
+      {
+        "legacyId": 174,
+        "description": "EPSON LQ-310 DOT MATRIX PRINTER (02Y)",
+        "productName": "EPSON LQ-310 DOT MATRIX PRINTER (02Y)",
+        "quantity": 1,
+        "unitPrice": 79500,
+        "total": 79500
+      }
+    ]
+  },
+  {
+    "legacyId": 51,
+    "estimateNumber": "27",
+    "legacyCustomerId": 145,
+    "originalCustomerId": 145,
+    "date": "2026-04-20",
+    "validityDate": "2026-04-30",
+    "subtotal": 48500,
+    "grandTotal": 48500,
+    "notes": "This estimate is an approximation and is not guaranteed. The estimate is based on information\nprovided from the client regarding project requirements. Actual cost may change once all project\nelements are finalized or negotiated. Prior to any changes of cost, the client will be notified.\nEstimate valid for 30 days.",
+    "terms": "BANK TRANSFER DETAILS;\nACCOUNT NAME : ECOTEC COMPUTER SOLUTIONS;\nACCOUNT NUMBER : 89720269;\nBANK NAME : BOC - MAKANDURA BRANCH",
+    "items": [
+      {
+        "legacyId": 180,
+        "description": "TP-LINK TL-SF1008D 8 PORT NETWORK SWITCH (02Y)",
+        "productName": "TP-LINK TL-SF1008D 8 PORT NETWORK SWITCH (02Y)",
+        "quantity": 1,
+        "unitPrice": 4500,
+        "total": 4500
+      },
+      {
+        "legacyId": 181,
+        "description": "TP-LINK TL-LS1008G 8 PORT NETWORK SWITCH (02Y)",
+        "productName": "TP-LINK TL-LS1008G 8 PORT NETWORK SWITCH (02Y)",
+        "quantity": 1,
+        "unitPrice": 6500,
+        "total": 6500
+      },
+      {
+        "legacyId": 182,
+        "description": "TP-LINK TL-SG1008D 8 PORT NETWORK SWITCH (02Y)",
+        "productName": "TP-LINK TL-SG1008D 8 PORT NETWORK SWITCH (02Y)",
+        "quantity": 1,
+        "unitPrice": 9500,
+        "total": 9500
+      },
+      {
+        "legacyId": 183,
+        "description": "TP-LINK TL-SF1008P 8 PORT NETWORK SWITCH (02Y)",
+        "productName": "TP-LINK TL-SF1008P 8 PORT NETWORK SWITCH (02Y)",
+        "quantity": 1,
+        "unitPrice": 13500,
+        "total": 13500
+      },
+      {
+        "legacyId": 184,
+        "description": "TP-LINK TL-LS109P 8 PORT NETWORK SWITCH (02Y)",
+        "productName": "TP-LINK TL-LS109P 8 PORT NETWORK SWITCH (02Y)",
+        "quantity": 1,
+        "unitPrice": 14500,
+        "total": 14500
+      }
+    ]
+  },
+  {
+    "legacyId": 52,
+    "estimateNumber": "28",
+    "legacyCustomerId": 194,
+    "originalCustomerId": 194,
+    "date": "2026-04-20",
+    "validityDate": "2026-04-30",
+    "subtotal": 9500,
+    "grandTotal": 9500,
+    "notes": "This estimate is an approximation and is not guaranteed. The estimate is based on information\nprovided from the client regarding project requirements. Actual cost may change once all project\nelements are finalized or negotiated. Prior to any changes of cost, the client will be notified.\nEstimate valid for 30 days.",
+    "terms": "BANK TRANSFER DETAILS;\nACCOUNT NAME : ECOTEC COMPUTER SOLUTIONS;\nACCOUNT NUMBER : 89720269;\nBANK NAME : BOC - MAKANDURA BRANCH",
+    "items": [
+      {
+        "legacyId": 185,
+        "description": "TP-LINK TL-SG1008D 8 PORT NETWORK SWITCH (02Y)",
+        "productName": "TP-LINK TL-SG1008D 8 PORT NETWORK SWITCH (02Y)",
+        "quantity": 1,
+        "unitPrice": 9500,
+        "total": 9500
+      }
+    ]
+  },
+  {
+    "legacyId": 54,
+    "estimateNumber": "30",
+    "legacyCustomerId": 145,
+    "originalCustomerId": 145,
+    "date": "2026-05-06",
+    "validityDate": "2026-05-31",
+    "subtotal": 3500,
+    "grandTotal": 3500,
+    "notes": "This estimate is an approximation and is not guaranteed. The estimate is based on information\nprovided from the client regarding project requirements. Actual cost may change once all project\nelements are finalized or negotiated. Prior to any changes of cost, the client will be notified.\nEstimate valid for 30 days.",
+    "terms": "BANK TRANSFER DETAILS;\nACCOUNT NAME : ECOTEC COMPUTER SOLUTIONS;\nACCOUNT NUMBER : 89720269;\nBANK NAME : BOC - MAKANDURA BRANCH",
+    "items": [
+      {
+        "legacyId": 187,
+        "description": "HP ENVY 19.5V 3.33A (BLUE TIP) LAPTOP CHARGER (06M)",
+        "productName": "HP ENVY 19.5V 3.33A (BLUE TIP) LAPTOP CHARGER (06M)",
+        "quantity": 1,
+        "unitPrice": 3500,
+        "total": 3500
+      }
+    ]
+  },
+  {
+    "legacyId": 57,
+    "estimateNumber": "32",
+    "legacyCustomerId": 429,
+    "originalCustomerId": 429,
+    "date": "2026-09-06",
+    "validityDate": "2026-09-30",
+    "subtotal": 87000,
+    "grandTotal": 87000,
+    "notes": "This estimate is an approximation and is not guaranteed. The estimate is based on information\nprovided from the client regarding project requirements. Actual cost may change once all project\nelements are finalized or negotiated. Prior to any changes of cost, the client will be notified.\nEstimate valid for 30 days.",
+    "terms": "BANK TRANSFER DETAILS;\nACCOUNT NAME : ECOTEC COMPUTER SOLUTIONS;\nACCOUNT NUMBER : 89720269;\nBANK NAME : BOC - MAKANDURA BRANCH",
+    "items": [
+      {
+        "legacyId": 322,
+        "description": "EZVIZ CS-H9C (3MP+3MP) WIFI CAMERA (02Y)",
+        "productName": "EZVIZ CS-H9C (3MP+3MP) WIFI CAMERA (02Y)",
+        "quantity": 1,
+        "unitPrice": 22500,
+        "total": 22500
+      },
+      {
+        "legacyId": 323,
+        "description": "EZVIZ CS-H8C PRO (3MP) WIFI CAMERA (02Y)",
+        "productName": "EZVIZ CS-H8C PRO (3MP) WIFI CAMERA (02Y)",
+        "quantity": 1,
+        "unitPrice": 15500,
+        "total": 15500
+      },
+      {
+        "legacyId": 324,
+        "description": "EZVIZ CS-X5S-R100-4W NVR (02Y)",
+        "productName": "EZVIZ CS-X5S-R100-4W NVR (02Y)",
+        "quantity": 1,
+        "unitPrice": 16500,
+        "total": 16500
+      },
+      {
+        "legacyId": 325,
+        "description": "WD PURPLE 1TB SURVEILLANCE HARD DRIVE (02Y)",
+        "productName": "WD PURPLE 1TB SURVEILLANCE HARD DRIVE (02Y)",
+        "quantity": 1,
+        "unitPrice": 26500,
+        "total": 26500
+      },
+      {
+        "legacyId": 326,
+        "description": "PELCCO 2A BATTERY BACKUP CCTV POWER SUPPLY (01Y)",
+        "productName": "PELCCO 2A BATTERY BACKUP CCTV POWER SUPPLY (01Y)",
+        "quantity": 2,
+        "unitPrice": 3000,
+        "total": 6000
+      }
+    ]
+  },
+  {
+    "legacyId": 58,
+    "estimateNumber": "33",
+    "legacyCustomerId": 194,
+    "originalCustomerId": 194,
+    "date": "2026-09-16",
+    "validityDate": "2026-09-30",
+    "subtotal": 57950,
+    "grandTotal": 57950,
+    "notes": "This estimate is an approximation and is not guaranteed. The estimate is based on information\nprovided from the client regarding project requirements. Actual cost may change once all project\nelements are finalized or negotiated. Prior to any changes of cost, the client will be notified.\nEstimate valid for 30 days.",
+    "terms": "BANK TRANSFER DETAILS;\nACCOUNT NAME : ECOTEC COMPUTER SOLUTIONS;\nACCOUNT NUMBER : 89720269;\nBANK NAME : BOC - MAKANDURA BRANCH",
+    "items": [
+      {
+        "legacyId": 327,
+        "description": "EZVIZ CS-H8C 2K (3MP) 4G CAMERA (02Y)",
+        "productName": "EZVIZ CS-H8C 2K (3MP) 4G CAMERA (02Y)",
+        "quantity": 1,
+        "unitPrice": 18900,
+        "total": 18900
+      },
+      {
+        "legacyId": 328,
+        "description": "EZVIZ CS-H8C 3K (5MP) 4G & WIFI CAMERA (02Y)",
+        "productName": "EZVIZ CS-H8C 3K (5MP) 4G & WIFI CAMERA (02Y)",
+        "quantity": 1,
+        "unitPrice": 21500,
+        "total": 21500
+      },
+      {
+        "legacyId": 329,
+        "description": "HIKSEMI DE1 64GB MICRO SD CARD (05Y)",
+        "productName": "HIKSEMI DE1 64GB MICRO SD CARD (05Y)",
+        "quantity": 1,
+        "unitPrice": 5900,
+        "total": 5900
+      },
+      {
+        "legacyId": 330,
+        "description": "HIKSEMI DE1 128GB MICRO SD CARD (05Y)",
+        "productName": "HIKSEMI DE1 128GB MICRO SD CARD (05Y)",
+        "quantity": 1,
+        "unitPrice": 7900,
+        "total": 7900
+      },
+      {
+        "legacyId": 331,
+        "description": "PELCCO 2A CCTV POWER SUPPLY (01Y)",
+        "productName": "PELCCO 2A CCTV POWER SUPPLY (01Y)",
+        "quantity": 1,
+        "unitPrice": 850,
+        "total": 850
+      },
+      {
+        "legacyId": 332,
+        "description": "PELCCO 2A BATTERY BACKUP CCTV POWER SUPPLY (01Y)",
+        "productName": "PELCCO 2A BATTERY BACKUP CCTV POWER SUPPLY (01Y)",
+        "quantity": 1,
+        "unitPrice": 2900,
+        "total": 2900
+      }
+    ]
+  },
+  {
+    "legacyId": 60,
+    "estimateNumber": "34",
+    "legacyCustomerId": 123,
+    "originalCustomerId": 123,
+    "date": "2026-09-25",
+    "validityDate": "2026-10-31",
+    "subtotal": 43000,
+    "grandTotal": 43000,
+    "notes": "This estimate is an approximation and is not guaranteed. The estimate is based on information\nprovided from the client regarding project requirements. Actual cost may change once all project\nelements are finalized or negotiated. Prior to any changes of cost, the client will be notified.\nEstimate valid for 30 days.",
+    "terms": "BANK TRANSFER DETAILS;\nACCOUNT NAME : ECOTEC COMPUTER SOLUTIONS;\nACCOUNT NUMBER : 89720269;\nBANK NAME : BOC - MAKANDURA BRANCH",
+    "items": [
+      {
+        "legacyId": 337,
+        "description": "ADDLINK S20 SATAIII SSD (03Y)",
+        "productName": "ADDLINK S20 SATAIII SSD (03Y)",
+        "quantity": 1,
+        "unitPrice": 31500,
+        "total": 31500
+      },
+      {
+        "legacyId": 338,
+        "description": "TP-LINK TL-WN823N 300MBPS MINI WIRELESS N USB ADAPTER (02Y)",
+        "productName": "TP-LINK TL-WN823N 300MBPS MINI WIRELESS N USB ADAPTER (02Y)",
+        "quantity": 1,
+        "unitPrice": 5500,
+        "total": 5500
+      },
+      {
+        "legacyId": 339,
+        "description": "PROLINK 12V (8.2AH) UPS BATTERY (01Y)",
+        "productName": "PROLINK 12V (8.2AH) UPS BATTERY (01Y)",
+        "quantity": 1,
+        "unitPrice": 6000,
+        "total": 6000
+      }
+    ]
+  },
+  {
+    "legacyId": 61,
+    "estimateNumber": "35",
+    "legacyCustomerId": 437,
+    "originalCustomerId": 437,
+    "date": "2026-11-04",
+    "validityDate": "2026-11-30",
+    "subtotal": 30000,
+    "grandTotal": 30000,
+    "notes": "This estimate is an approximation and is not guaranteed. The estimate is based on information\nprovided from the client regarding project requirements. Actual cost may change once all project\nelements are finalized or negotiated. Prior to any changes of cost, the client will be notified.\nEstimate valid for 30 days.",
+    "terms": "BANK TRANSFER DETAILS;\nACCOUNT NAME : ECOTEC COMPUTER SOLUTIONS;\nACCOUNT NUMBER : 89720269;\nBANK NAME : BOC - MAKANDURA BRANCH",
+    "items": [
+      {
+        "legacyId": 379,
+        "description": "HIKVISION DS-2CE10DF0T-PFS COLOURVU CAMERA (02Y)",
+        "productName": "HIKVISION DS-2CE10DF0T-PFS COLOURVU CAMERA (02Y)",
+        "quantity": 1,
+        "unitPrice": 9500,
+        "total": 9500
+      },
+      {
+        "legacyId": 380,
+        "description": "VIDEO BALUN 8MP (N/W)",
+        "productName": "VIDEO BALUN 8MP (N/W)",
+        "quantity": 5,
+        "unitPrice": 550,
+        "total": 2750
+      },
+      {
+        "legacyId": 381,
+        "description": "PELCCO 2A CCTV POWER SUPPLY (01Y)",
+        "productName": "PELCCO 2A CCTV POWER SUPPLY (01Y)",
+        "quantity": 1,
+        "unitPrice": 750,
+        "total": 750
+      },
+      {
+        "legacyId": 382,
+        "description": "PROLINK UTP CAT6 23M PREMIER ETHERNET CABLE (PRICE PER METER) (N/W)",
+        "productName": "PROLINK UTP CAT6 23M PREMIER ETHERNET CABLE (PRICE PER METER) (N/W)",
+        "quantity": 50,
+        "unitPrice": 200,
+        "total": 10000
+      },
+      {
+        "legacyId": 383,
+        "description": "CCTV INSTALLATION & SERVICE CHARGES (N/W)",
+        "productName": "CCTV INSTALLATION & SERVICE CHARGES (N/W)",
+        "quantity": 1,
+        "unitPrice": 7000,
+        "total": 7000
+      }
+    ]
+  }
+]
